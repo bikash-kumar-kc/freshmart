@@ -2,7 +2,7 @@ import { db } from "@/src/db/config";
 import { products, productVariants } from "@/src/db/schema";
 import { ICategoriesProductReponse } from "@/src/types/product.types/productsbycategories.types";
 import { manageApiResponse, manageError } from "@/src/utils/response";
-import { and, eq, gt, inArray } from "drizzle-orm";
+import { and, eq, gt, inArray, sql } from "drizzle-orm";
 import { cacheLife, cacheTag } from "next/cache";
 
 const getCachedCategoryProducts = async (
@@ -10,8 +10,19 @@ const getCachedCategoryProducts = async (
   categoriesArray: string[],
 ) => {
   "use cache";
+
   cacheLife("days");
   cacheTag(`categories-${cats}`);
+
+  const cheapestVariant = db
+    .select({
+      productId: productVariants.productId,
+      minPrice: sql<number>`MIN(${productVariants.price})`.as("min_price"),
+    })
+    .from(productVariants)
+    .where(gt(productVariants.stock, 0))
+    .groupBy(productVariants.productId)
+    .as("cheapest_variant");
 
   const response: ICategoriesProductReponse[] = await db
     .select({
@@ -20,18 +31,26 @@ const getCachedCategoryProducts = async (
       productName: products.name,
       thumbnail: products.thumbnail,
       categoryName: products.category,
+
+      variantId: productVariants.id,
+      price: productVariants.price,
       stock: productVariants.stock,
+      weightValue: productVariants.weightValue,
+      weightUnit: productVariants.weightUnit,
+
       hasVarients: products.hasVarient,
     })
     .from(products)
-    .innerJoin(productVariants, eq(productVariants.productId, products.id))
-    .where(
+    .innerJoin(cheapestVariant, eq(cheapestVariant.productId, products.id))
+    .innerJoin(
+      productVariants,
       and(
-        inArray(products.category, categoriesArray),
+        eq(productVariants.productId, products.id),
+        eq(productVariants.price, cheapestVariant.minPrice),
         gt(productVariants.stock, 0),
       ),
-    );
-  // .limit(5);
+    )
+    .where(inArray(products.category, categoriesArray));
 
   if (response.length === 0) {
     return [];
@@ -46,7 +65,7 @@ const getCachedCategoryProducts = async (
 
   const filteredGroupProducts = groupedProducts.map((gc) => ({
     ...gc,
-    products: gc.products ? gc.products.splice(0, 5) : gc.products,
+    products: gc.products?.slice(0, 5) ?? [],
   }));
 
   return filteredGroupProducts;
