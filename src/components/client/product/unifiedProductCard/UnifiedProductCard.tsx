@@ -121,9 +121,9 @@ export function ProductCard({
   }, [isProductOnCart]);
 
   function handleCart(data: ICartItem) {
+    
     if (!data.productId) return;
     if (!added) {
-      // console.log(data)
       dispatch(addCartItem(data));
       setAdded(true);
       toast.success("Product Added Successfully to the cart.");

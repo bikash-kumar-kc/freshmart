@@ -25,12 +25,9 @@ export const ImageGallery = ({
     const y = ((e.clientY - rect.top) / rect.height) * 100;
     setZoomPos({ x, y });
   };
-
-  console.log("images")
   
 
   const parseImages: string[] = images;
-  console.log(parseImages)
   const isFavorite = useAppSelector(selectIsFavorite(id));
   return (
     <div className="flex flex-col gap-3">
