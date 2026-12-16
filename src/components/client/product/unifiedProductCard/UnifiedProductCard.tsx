@@ -1,5 +1,5 @@
 "use client";
-import Image from "next/image";
+import { Image } from "@imagekit/next";
 import Link from "next/link";
 import { MouseEvent, useEffect, useState } from "react";
 import { toast } from "react-toastify";
@@ -198,10 +198,18 @@ export function ProductCard({
     >
       <Link href={`/product/${product.category}/${product.slug}`}>
         <div className="relative h-50 overflow-hidden">
-          <Image
+          {/* <Image
             src={
               "https://images.unsplash.com/photo-1519162808019-7de1683fa2ad?w=600&q=80"
             }
+            alt={product.name}
+            fill
+            className={`object-cover ${isOutOfStock ? "opacity-60" : ""}`}
+            sizes="(max-width: 640px) 70vw, 240px"
+          /> */}
+
+          <Image
+            src={product.thumbnail}
             alt={product.name}
             fill
             className={`object-cover ${isOutOfStock ? "opacity-60" : ""}`}
