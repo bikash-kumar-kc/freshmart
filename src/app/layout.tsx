@@ -10,6 +10,7 @@ import { Analytics } from "@vercel/analytics/next";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 import NotificationLayout from "../components/client/NotificationLayout";
 import { Suspense } from "react";
+import ImageKitProviderParent from "../components/client/providers/ImagekitProvider";
 
 const inter = Inter({
   subsets: ["latin"],
@@ -32,15 +33,17 @@ export default function RootLayout({
         <SessionProviderWrapper>
           <TanstackProvider>
             <ReduxProvider>
-              <ToastContainerProvider>
-                <Suspense fallback={null}>
-                  <NotificationLayout />
-                </Suspense>
-                {children}
-                <Analytics />
-                <SpeedInsights />
-                <Footer />
-              </ToastContainerProvider>
+              <ImageKitProviderParent>
+                <ToastContainerProvider>
+                  <Suspense fallback={null}>
+                    <NotificationLayout />
+                  </Suspense>
+                  {children}
+                  <Analytics />
+                  <SpeedInsights />
+                  <Footer />
+                </ToastContainerProvider>
+              </ImageKitProviderParent>
             </ReduxProvider>
           </TanstackProvider>
         </SessionProviderWrapper>
