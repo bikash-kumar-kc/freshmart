@@ -78,6 +78,11 @@ export default function ProductDetailPage({
     }
   }, [pathname]);
 
+  const productImages: string[] =
+    product?.thumbnail && product.images
+      ? [product.thumbnail, ...product.images]
+      : product?.images;
+
   return (
     <main className="flex flex-col bg-[#F5F9F0] min-h-screen">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
@@ -98,7 +103,7 @@ export default function ProductDetailPage({
         >
           <div>
             <ImageGallery
-              images={product?.images ?? []}
+              images={productImages ?? []}
               name={product?.name as string}
               id={product?.id as string}
             />
