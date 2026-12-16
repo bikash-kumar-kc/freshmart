@@ -20,6 +20,7 @@ export interface IProduct {
   stock: number;
   hasVarients: boolean | null;
   varientId: string;
+  featuredBanner: string[];
 }
 export interface IFeaturedProductsData {
   featuredProducts: IProduct[];
@@ -43,6 +44,7 @@ const getFeaturedProducts = async () => {
       vendorId: products.vendorId,
       type: products.type,
       hasVareints: products.hasVarient,
+      featuredBanner: products.featuredBanner,
     })
     .from(products)
     .where(and(eq(products.isFeatured, true), eq(products.status, "active")));
