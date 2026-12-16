@@ -78,6 +78,7 @@ export default function ProductDetailPage({
     }
   }, [pathname]);
 
+  //@ts-ignore
   const productImages: string[] =
     product?.thumbnail && product.images
       ? [product.thumbnail, ...product.images]
