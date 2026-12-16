@@ -26,11 +26,11 @@ export const ImageGallery = ({
     setZoomPos({ x, y });
   };
 
-  const spinachImages = [
-    "https://images.unsplash.com/photo-1576045057995-568f588f82fb?auto=format&fit=crop&w=600&q=80",
-    "https://images.unsplash.com/photo-1574316071802-0d684efa7bf5?auto=format&fit=crop&w=600&q=80",
-    "https://images.unsplash.com/photo-1576045057995-568f588f82fb?auto=format&fit=crop&w=600&q=80",
-  ];
+  console.log("images")
+  
+
+  const parseImages: string[] = images;
+  console.log(parseImages)
   const isFavorite = useAppSelector(selectIsFavorite(id));
   return (
     <div className="flex flex-col gap-3">
@@ -43,7 +43,7 @@ export const ImageGallery = ({
         onMouseMove={handleMouseMove}
       >
         <Image
-          src={spinachImages[activeIdx]}
+          src={parseImages[activeIdx]}
           alt={`${name} — image ${activeIdx + 1}`}
           fill
           sizes="(max-width: 768px) 100vw, 50vw"
@@ -75,12 +75,12 @@ export const ImageGallery = ({
       </div>
 
       {/* horizontal thumbnail strip */}
-      {spinachImages.length > 1 && (
+      {parseImages.length > 1 && (
         <div
           className="flex gap-2 overflow-x-auto pb-1 scrollbar-thin
           scrollbar-thumb-green-200"
         >
-          {spinachImages.map((img, i) => (
+          {parseImages.map((img, i) => (
             <button
               key={i}
               onClick={() => setActiveIdx(i)}
