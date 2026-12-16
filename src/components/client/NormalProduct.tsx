@@ -1,13 +1,13 @@
 "use client";
 import { CATEGORIES } from "@/src/app/categories/categories";
-import Image from "next/image";
+import { Image } from "@imagekit/next";
 import Link from "next/link";
 
 type ProductCardProps = {
   image: string;
   name: string;
   cat: string;
-  productId:string;
+  productId: string;
 };
 
 export default function HoverRevealCard({
@@ -17,19 +17,17 @@ export default function HoverRevealCard({
   productId,
 }: ProductCardProps) {
   const { slug } = CATEGORIES.find((c) => c.dbName === cat) as { slug: string };
-  
+
   return (
     <Link href={`/categories/${slug}/${productId}`} className="block w-full">
-  <div className="group relative w-full overflow-hidden rounded-sm flex flex-col gap-1">
-    <div className="relative aspect-square w-full">
+      <div className="group relative w-full overflow-hidden rounded-sm flex flex-col gap-3 bg-white">
+        <div className="relative aspect-square w-full bg-gray-100">
           <Image
-            src={
-              "https://images.unsplash.com/photo-1519162808019-7de1683fa2ad?w=600&q=80"
-            }
+            src={image}
             alt={name}
             fill
-           sizes="(max-width: 640px) 55vw, 240px"
-            className="object-cover transition-transform duration-300 group-hover:scale-105"
+            sizes="(max-width: 640px) 55vw, 240px"
+            className="object-cover transition-transform duration-300 scale-109 hover:scale-113"
             priority={false}
           />
         </div>
